@@ -1,0 +1,4 @@
+id,Date,marketing_name,"Volume Posisi","Sales Name",Jabatan,"Kode Jabatan"
+1,10/31/2026,SC0001,"1,250,000,000","Contoh Pegawai Satu","Relationship Manager",RM
+2,10/31/2026,SC0002,"980,500,000","Contoh Pegawai Dua","Branch Manager",BM
+3,10/31/2026,NULL,"2,230,500,000",-,-,-

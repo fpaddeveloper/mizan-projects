@@ -1,0 +1,4 @@
+﻿title,description,kategori,sort_order,is_active,link_looker,embed,filter_id,filter_parameter,hide_if_no_match,show_button,button_label,button_positions
+"1. CASA Lock Overview","Saldo dan booking CASA Lock","CASA Lock",1,yes,https://datastudio.google.com/reporting/e6cfca0c-2a09-43d2-9747-5ae5a61ed350/page/p_uawsvc7k8d,https://datastudio.google.com/embed/reporting/e6cfca0c-2a09-43d2-9747-5ae5a61ed350/page/p_uawsvc7k8d,df9,AREA,yes,no,,
+"1. CASA Lock Overview","Saldo dan booking CASA Lock","CASA Lock",1,yes,https://datastudio.google.com/reporting/e6cfca0c-2a09-43d2-9747-5ae5a61ed350/page/p_uawsvc7k8d,https://datastudio.google.com/embed/reporting/e6cfca0c-2a09-43d2-9747-5ae5a61ed350/page/p_uawsvc7k8d,df8,BRANCH,yes,yes,Branch,"Head area|GBRM"
+"6. Beban Bagi Hasil Funding","Beban bagi hasil per bulan","Feebased Income",7,no,https://datastudio.google.com/reporting/2198f260-f574-4ece-8a28-c639eb23d8ea/page/p_fbucyhrjwd,,,,,,,

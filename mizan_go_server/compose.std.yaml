@@ -1,0 +1,224 @@
+# Docker Compose untuk server STD (VPS). Dev tetap pakai compose.yaml.
+# Dijalankan oleh deploy/remote-deploy.sh di VPS, dengan .env berisi nilai dari .env.std.example.
+name: mizan-std
+
+x-php: &php
+  build:
+    context: .
+    dockerfile: docker/prod/Dockerfile
+    target: app
+  image: mizan-app:std
+  volumes:
+    - storage:/var/www/html/storage
+    # Service account Firebase untuk notifikasi push (wajib, dicek oleh deploy/remote-deploy.sh)
+    - ./secrets:/run/secrets/mizan:ro
+  environment:
+    APP_NAME: MIZAN
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?isi APP_KEY di .env}
+    APP_PREVIOUS_KEYS: ${APP_PREVIOUS_KEYS:-}
+    APP_URL: ${APP_URL:?isi APP_URL di .env}
+    APP_LOCALE: en
+    APP_FALLBACK_LOCALE: en
+    LOG_CHANNEL: stderr
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_PORT: 5432
+    DB_DATABASE: mizan
+    DB_USERNAME: mizan
+    DB_PASSWORD: ${DB_PASSWORD}
+    SESSION_DRIVER: database
+    SESSION_LIFETIME: 120
+    SESSION_ENCRYPT: "true"
+    SESSION_SECURE_COOKIE: "true"
+    BROADCAST_CONNECTION: reverb
+    FILESYSTEM_DISK: public
+    QUEUE_CONNECTION: redis
+    CACHE_STORE: redis
+    REDIS_CLIENT: phpredis
+    REDIS_HOST: redis
+    REDIS_PORT: 6379
+    MAIL_MAILER: log
+    KEYCLOAK_PUBLIC_URL: ${APP_URL}/sso
+    KEYCLOAK_INTERNAL_URL: http://keycloak:8080/sso
+    KEYCLOAK_REALM: mizan
+    KEYCLOAK_ADMIN_CLIENT_ID: mizan-admin
+    KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
+    KEYCLOAK_API_ALLOWED_CLIENTS: mizan-mobile
+    AVATAR_ALLOWED_HOSTS: ${AVATAR_ALLOWED_HOSTS:-*.googleusercontent.com}
+    REVERB_APP_ID: ${REVERB_APP_ID}
+    REVERB_APP_KEY: ${REVERB_APP_KEY}
+    REVERB_APP_SECRET: ${REVERB_APP_SECRET}
+    REVERB_HOST: reverb
+    REVERB_PORT: 8080
+    REVERB_SCHEME: http
+    FIREBASE_CREDENTIALS: /run/secrets/mizan/firebase-service-account.json
+    SUPER_ADMIN_EMAIL: ${SUPER_ADMIN_EMAIL:-}
+    SUPER_ADMIN_NAME: ${SUPER_ADMIN_NAME:-Super Admin}
+    GOOGLE_ENABLED: ${GOOGLE_ENABLED:-false}
+    GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    MEGASYARIAH_CLIENT_ID: ${MEGASYARIAH_CLIENT_ID:-}
+    # Cara login di aplikasi: form username/password dan/atau tombol portal Mega Syariah
+    MOBILE_PASSWORD_LOGIN: ${MOBILE_PASSWORD_LOGIN:-false}
+    MEGASYARIAH_PORTAL_LOGIN: ${MEGASYARIAH_PORTAL_LOGIN:-true}
+    # Auth-service Mega Syariah (login dengan NIP LDAP di form aplikasi)
+    MEGASYARIAH_AUTH_URL: ${MEGASYARIAH_AUTH_URL:-}
+    MEGASYARIAH_AUTH_API_KEY: ${MEGASYARIAH_AUTH_API_KEY:-}
+    MEGASYARIAH_AUTH_CLIENT_ID: ${MEGASYARIAH_AUTH_CLIENT_ID:-}
+    MEGASYARIAH_AUTH_CLIENT_SECRET: ${MEGASYARIAH_AUTH_CLIENT_SECRET:-}
+    MEGASYARIAH_AUTH_VERSION: ${MEGASYARIAH_AUTH_VERSION:-v1}
+    MEGASYARIAH_AUTH_CHECK_ROLE: ${MEGASYARIAH_AUTH_CHECK_ROLE:-false}
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_DB: mizan
+      POSTGRES_USER: mizan
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di .env}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?isi KEYCLOAK_DB_PASSWORD di .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/postgres/init.sh:/docker-entrypoint-initdb.d/10-keycloak.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mizan -d mizan"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # Cache (termasuk rate limiter) dan queue. Hanya di jaringan Docker, tidak dibuka ke luar.
+  # volatile-lru: kalau penuh, yang dibuang hanya data cache ber-TTL; job di queue tidak pernah dibuang.
+  redis:
+    image: redis:8.10.3-alpine
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy volatile-lru
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.1
+    command: start --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      # Keycloak berbagi domain dengan Laravel, di bawah /sso (/auth sudah dipakai Laravel)
+      KC_HOSTNAME: ${APP_URL}/sso
+      KC_HTTP_RELATIVE_PATH: /sso
+      KC_HTTP_MANAGEMENT_RELATIVE_PATH: /
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?isi KC_ADMIN_PASSWORD di .env}
+      MIZAN_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:?isi KEYCLOAK_ADMIN_CLIENT_SECRET di .env}
+      MIZAN_APP_URL: ${APP_URL}
+      MIZAN_MOBILE_REDIRECT_SCHEME: ${MOBILE_REDIRECT_SCHEME:-id.mizango.app}
+    volumes:
+      - ./docker/keycloak/import:/opt/keycloak/data/import:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  # Dijalankan oleh deploy: docker compose -f compose.std.yaml run --rm keycloak-setup
+  keycloak-setup:
+    image: quay.io/keycloak/keycloak:26.8.1
+    profiles: ["setup"]
+    entrypoint: ["/bin/bash", "/scripts/setup.sh"]
+    environment:
+      KC_INTERNAL_URL: http://keycloak:8080/sso
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      GOOGLE_ENABLED: ${GOOGLE_ENABLED:-false}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      MOBILE_PASSWORD_LOGIN: ${MOBILE_PASSWORD_LOGIN:-false}
+      MEGASYARIAH_AUTH_URL: ${MEGASYARIAH_AUTH_URL:-}
+      MEGASYARIAH_BASE_URL: ${MEGASYARIAH_BASE_URL:-}
+      MEGASYARIAH_INTERNAL_BASE_URL: ${MEGASYARIAH_INTERNAL_BASE_URL:-}
+      MEGASYARIAH_REALM: ${MEGASYARIAH_REALM:-}
+      MEGASYARIAH_CLIENT_ID: ${MEGASYARIAH_CLIENT_ID:-}
+      MEGASYARIAH_CLIENT_SECRET: ${MEGASYARIAH_CLIENT_SECRET:-}
+    volumes:
+      - ./docker/keycloak/scripts:/scripts:ro
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    restart: "no"
+
+  # Laravel Octane (FrankenPHP). Worker diatur dari .env: OCTANE_WORKERS, OCTANE_MAX_REQUESTS
+  app:
+    <<: *php
+    command: >-
+      php artisan octane:start --server=frankenphp --host=0.0.0.0 --port=8000
+      --workers=${OCTANE_WORKERS:-16} --max-requests=${OCTANE_MAX_REQUESTS:-500}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8000/up"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+
+  reverb:
+    <<: *php
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    ulimits:
+      nofile:
+        soft: 10000
+        hard: 10000
+
+  queue:
+    <<: *php
+    command: php artisan queue:work --tries=3 --backoff=5 --max-time=3600
+
+  scheduler:
+    <<: *php
+    command: php artisan schedule:work
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/prod/Dockerfile
+      target: web
+    image: mizan-web:std
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?isi SITE_DOMAIN di .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - storage:/var/www/html/storage:ro
+      - ./secrets/tls:/etc/caddy/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+      - keycloak
+      - reverb
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  storage:
+  caddy_data:
+  caddy_config:

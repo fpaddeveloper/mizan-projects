@@ -1,0 +1,37 @@
+{
+  "realm": "megasyariah-mock",
+  "enabled": true,
+  "displayName": "Mega Syariah SSO (MOCK - dev only)",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "sslRequired": "external",
+  "clients": [
+    {
+      "clientId": "mizan-broker",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "dev-mock-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:8180/realms/mizan/broker/megasyariah/endpoint"],
+      "attributes": { "post.logout.redirect.uris": "http://localhost:8180/realms/mizan/broker/megasyariah/endpoint/logout_response" }
+    }
+  ],
+  "users": [
+    {
+      "username": "pegawai1", "email": "pegawai1@megasyariah.test", "emailVerified": true, "enabled": true,
+      "firstName": "Pegawai", "lastName": "Satu",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }]
+    },
+    {
+      "username": "pegawai2", "email": "pegawai2@megasyariah.test", "emailVerified": true, "enabled": true,
+      "firstName": "Pegawai", "lastName": "Dua",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }]
+    },
+    {
+      "username": "pegawai3", "email": "pegawai3@megasyariah.test", "emailVerified": true, "enabled": true,
+      "firstName": "Pegawai", "lastName": "Tiga",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }]
+    }
+  ]
+}

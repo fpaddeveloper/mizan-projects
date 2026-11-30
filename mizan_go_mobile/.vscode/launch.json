@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Mizan: dev (simulator/emulator)",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--dart-define-from-file=config/dev.json"]
+    },
+    {
+      "name": "Mizan: std",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--dart-define-from-file=config/std.json"]
+    },
+    {
+      "name": "Mizan: std (release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "args": ["--dart-define-from-file=config/std.json"]
+    }
+  ]
+}

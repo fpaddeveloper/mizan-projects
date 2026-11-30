@@ -1,0 +1,1445 @@
+{
+  "@@locale": "en",
+  "languageName": "English",
+  "@languageName": {
+    "description": "This language's own name, shown in the language picker."
+  },
+  "languageTitle": "Language",
+  "languageFollowDevice": "Same as phone",
+  "commonCancel": "Cancel",
+  "commonTryAgain": "Try again",
+  "commonNotNow": "Not now",
+  "commonLater": "Later",
+  "commonSignOut": "Sign out",
+  "navHome": "Home",
+  "navDashboard": "Dashboard",
+  "navRace": "Race",
+  "navCallCenter": "Call Center",
+  "navProfile": "My Profile",
+  "navBadgeNew": "{label}, {count} new",
+  "@navBadgeNew": {
+    "description": "Screen reader label of a tab with unread items.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biometricFaceUnlock": "face unlock",
+  "biometricFingerprint": "fingerprint",
+  "biometricOther": "biometrics",
+  "biometricReason": "Log in to MIZAN",
+  "biometricOfferTitle": "Log in with {method}?",
+  "@biometricOfferTitle": {
+    "placeholders": {
+      "method": {
+        "type": "String",
+        "example": "Face ID"
+      }
+    }
+  },
+  "biometricOfferBody": "Next time, tap the login button and use {method} instead of typing your password. You can still use the password.",
+  "@biometricOfferBody": {
+    "placeholders": {
+      "method": {
+        "type": "String",
+        "example": "Face ID"
+      }
+    }
+  },
+  "biometricUse": "Use {method}",
+  "@biometricUse": {
+    "placeholders": {
+      "method": {
+        "type": "String",
+        "example": "Face ID"
+      }
+    }
+  },
+  "loginNeedHelp": "Need help? Ask your admin",
+  "loginWelcomeBack": "Welcome back",
+  "loginWelcomeBackName": "Welcome back, {name}",
+  "@loginWelcomeBackName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loginTapToUseBiometric": "Tap the button below to log in with {method}.",
+  "@loginTapToUseBiometric": {
+    "placeholders": {
+      "method": {
+        "type": "String",
+        "example": "Face ID"
+      }
+    }
+  },
+  "loginWithBiometric": "Log in with {method}",
+  "@loginWithBiometric": {
+    "placeholders": {
+      "method": {
+        "type": "String",
+        "example": "Face ID"
+      }
+    }
+  },
+  "loginUsePassword": "Use password instead",
+  "loginOtherWay": "Sign in another way",
+  "loginUsername": "Username",
+  "loginUsernameHint": "Enter username",
+  "loginUsernameMissing": "Enter your username.",
+  "loginPassword": "Password",
+  "loginPasswordHint": "Enter password",
+  "loginPasswordMissing": "Enter your password.",
+  "loginShowPassword": "Show password",
+  "loginHidePassword": "Hide password",
+  "loginButton": "Log in",
+  "loginContinueWith": "Continue with {provider}",
+  "loginSheetTitle": "Sign in with your {provider} account",
+  "loginWithPassword": "Sign in with username and password",
+  "loginWithPortal": "Sign in through the {provider} portal",
+  "@loginWithPortal": {
+    "description": "Button that opens the bank's own sign-in page in the browser.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "@loginSheetTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "@loginContinueWith": {
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "Google"
+      }
+    }
+  },
+  "loginToday": "TODAY",
+  "loginHijri": "HIJRI",
+  "loginMorning": "Good\nmorning.",
+  "loginAfternoon": "Good\nafternoon.",
+  "loginDusk": "Good\nevening.",
+  "loginNight": "Good\nevening.",
+  "loginHello": "Hello\nthere.",
+  "loginMorningMonday": "New week. Make every sale count.",
+  "loginMorningMessage": "Fresh start. Make every sale count.",
+  "loginNoonMessage": "Halfway there. Keep the pace.",
+  "loginDuskMessage": "Wrap up strong before the day closes.",
+  "loginNightMessage": "Thanks for today’s work. Rest well.",
+  "loginPlainMessage": "Make every sale count.",
+  "loginBannerRamadan": "Ramadan: prayer times on Home",
+  "loginBannerRace": "Race season: fight for the Top Champions spot",
+  "loginBannerDashboard": "Dashboard reports, sorted by category",
+  "loginBannerChat": "Need help? Chat with the Call Center",
+  "authWrongPassword": "Wrong username or password.",
+  "authPasswordLoginOff": "Password sign-in is turned off on the server (MOBILE_PASSWORD_LOGIN).",
+  "authNotRegistered": "This account is not registered in MIZAN.",
+  "authFailed": "Sign-in failed ({status}).",
+  "authWrongNip": "Wrong NIP or password.",
+  "authWrongCode": "The authenticator code is wrong or has expired. Try the newest one.",
+  "authBankLocked": "Too many wrong tries. Your account is locked for 30 minutes.",
+  "authBankNoAccess": "Your account has no access to MIZAN yet. Please contact IT.",
+  "authNotEmployee": "Your NIP is not in MIZAN's employee data yet. Please contact an admin.",
+  "authDeactivated": "Your account is deactivated. Please contact an admin.",
+  "authBankUnavailable": "The Mega Syariah sign-in service can't be reached. Please try again.",
+  "loginNip": "NIP",
+  "loginNipHint": "Your NIP, with or without dots",
+  "loginNipMissing": "Enter your NIP.",
+  "loginCode": "Authenticator code",
+  "loginCodeHint": "6 digits from your authenticator app",
+  "loginCodeMissing": "Enter the code from your authenticator app.",
+  "authUseAccount": "This account signs in with its MIZAN username and password.",
+  "loginNipOrUsername": "NIP or username",
+  "loginNipOrUsernameHint": "Your NIP, or the MIZAN username from your admin",
+  "loginNipOrUsernameMissing": "Enter your NIP or username.",
+  "@authFailed": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "authServerUnreachable": "Can't reach the server at {url}.",
+  "@authServerUnreachable": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "authPageNotOpened": "Couldn't open the sign-in page. Please try again.",
+  "authNotVerified": "The sign-in could not be checked. Please try again.",
+  "authSessionEnded": "Your session has ended. Please sign in again.",
+  "signupWaitingTitle": "Waiting for approval",
+  "signupTitle": "Complete your profile",
+  "signupThanks": "Thanks!",
+  "signupThanksName": "Thanks, {name}!",
+  "@signupThanksName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signupWaitingMatched": "We found you in the employee data. An admin confirms it, and you get a notification when your account is ready. Until then the app stays locked.",
+  "signupWaitingSent": "Your profile was sent. An admin checks it, and you get a notification when your account is approved. Until then the app stays locked.",
+  "signupCheckAgain": "Check again",
+  "signupEdit": "Change my profile",
+  "signupFormNotLoaded": "Couldn't load the form. Check the connection and try again.",
+  "signupBranch": "Branch",
+  "signupBranchSearch": "Search branch name or code",
+  "signupBranchHelp": "Needed when you have no NIP",
+  "signupChoose": "Choose",
+  "signupNameMissing": "Enter your full name.",
+  "signupBranchMissing": "Pick your branch, or enter your NIP.",
+  "signupOffline": "You're offline. Try again when you're connected.",
+  "signupNotSent": "Couldn't send your profile ({status}). Please try again.",
+  "@signupNotSent": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "signupRejected": "Your sign-up was not approved",
+  "signupRejectedFix": "Fix your profile and send it again.",
+  "signupIntro": "You signed in with Google for the first time. Enter your NIP and name as in the employee data, or without a NIP your name and branch. An admin checks it before you can use MIZAN.",
+  "signupNip": "NIP",
+  "signupNipHelp": "As on your employee card, with or without dots",
+  "signupFullName": "Full name",
+  "signupJobTitle": "Job title (optional)",
+  "signupJobTitleHelp": "Only needed if you are not in the employee data",
+  "signupSalesCode": "Sales code (optional)",
+  "signupSalesCodeHelp": "If you have one: used for Race, RM Workstation and your customers.",
+  "signupSend": "Send for approval",
+  "lockUpdateTitle": "Update required",
+  "lockMaintenanceTitle": "Under maintenance",
+  "lockUpdateMessage": "A newer version of MIZAN is needed to continue.",
+  "lockMaintenanceMessage": "We're improving MIZAN. Please try again later.",
+  "lockMaintenanceHeadline": "Back\nsoon.",
+  "lockUpdateHeadline": "Time to\nupdate.",
+  "lockBackAroundLabel": "BACK AROUND",
+  "lockYourVersion": "YOUR VERSION",
+  "lockNeededVersion": "NEEDED",
+  "lockNeededValue": "{version} or newer",
+  "@lockNeededValue": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "lockOlderVersion": "an older version",
+  "lockUpdateNow": "Update now",
+  "lockAlreadyUpdated": "I already updated",
+  "updateOfferTitle": "MIZAN {version} is available",
+  "@updateOfferTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateOfferMessage": "Update for the newest features and fixes.",
+  "updateOfferButton": "Update",
+  "commonOpen": "Open",
+  "commonSave": "Save",
+  "commonNoData": "No data",
+  "commonRankOf": "of {total}",
+  "@commonRankOf": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGoodMorning": "Good morning",
+  "homeGoodAfternoon": "Good afternoon",
+  "homeGoodEvening": "Good evening",
+  "homeGoodNight": "Good night",
+  "homeGreetingName": "{greeting}, {name}",
+  "@homeGreetingName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNotifications": "Notifications",
+  "homeNotificationsUnread": "Notifications, {count} unread",
+  "@homeNotificationsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRaceToday": "Your race today",
+  "homeHelp": "Help",
+  "homeMaintenance": "Dashboard maintenance",
+  "homeDashboards": "Dashboards",
+  "homeSeeAll": "See all",
+  "homeRaceNotLoaded": "Couldn't load the race.",
+  "homeNotRanked": "You're not in this ranking yet.",
+  "homeLeading": "Leading: {name}",
+  "@homeLeading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeYouLead": "You're leading. Keep it up!",
+  "homeNeedHelp": "Need help?",
+  "homeNeedHelpBody": "Find answers, or reach a Call Center.",
+  "homeNewReplies": "{count, plural, =1{1 new reply} other{{count} new replies}}",
+  "@homeNewReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDashboardsLive": "All your dashboards are live",
+  "homeDashboardsWaiting": "{count, plural, =1{1 dashboard waits for your check} other{{count} dashboards wait for your check}}",
+  "@homeDashboardsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNextTakedown": "Next takedown {time}",
+  "@homeNextTakedown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHiddenUntilFinish": "Hidden from users until you tap Finish",
+  "profileHelp": "Help",
+  "profileReligion": "Religion",
+  "profileNotSet": "Not set",
+  "profileAdzan": "Adzan",
+  "profileAdzanBody": "Play the call to prayer at the five daily prayers",
+  "profilePhotoUpdated": "Photo updated.",
+  "profilePhotoFailed": "Couldn't update your photo. Please try again.",
+  "profileTooManyChanges": "Too many changes. Try again later.",
+  "profileOffline": "Can't reach the server.",
+  "profileSignOutTitle": "Sign out?",
+  "profileSignOutBody": "You will need to sign in again to use MIZAN.",
+  "profileViewPhoto": "View photo",
+  "profileAddPhoto": "Add photo",
+  "profileChangePhoto": "Change photo",
+  "profilePhotoTitle": "Profile photo",
+  "profilePhotoNotLoaded": "Can't load the photo.",
+  "profileAsOfMonth": "As of {month} {year}",
+  "@profileAsOfMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "profileAsOfDate": "As of {date}",
+  "@profileAsOfDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePortfolioNotLoaded": "Couldn't load your portfolio.",
+  "profileAcquiredThrough": "Acquired in {year} through {month}",
+  "@profileAcquiredThrough": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileBalanceAtEnd": "Balance at the end of {month}",
+  "@profileBalanceAtEnd": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNothingAcquired": "Nothing acquired in {month}",
+  "@profileNothingAcquired": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileAcquiredIn": "+{amount} in {month}",
+  "@profileAcquiredIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSameAs": "Same as {month}",
+  "@profileSameAs": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileVersus": "{change} vs {month}",
+  "@profileVersus": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRankIn": "Rank in {role}",
+  "@profileRankIn": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRankOverall": "Rank overall",
+  "profileRunningTotal": "Running total since January {year}, as in the season race. Tap a month for its value.",
+  "@profileRunningTotal": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "profileMonthEnd": "Month-end balance, last 12 months. Tap a month for its value.",
+  "profileBestMonth": "Best month",
+  "profileHighest": "Highest Performance",
+  "profileNoPortfolio": "No portfolio yet",
+  "profileNoPortfolioYet": "Your numbers show up here once the race data includes your sales code.",
+  "profileNoSalesCode": "Ask your admin to add your sales code to see your portfolio.",
+  "profileEmail": "Email",
+  "profileSalesCode": "Sales code",
+  "profileJobTitle": "Job title",
+  "profileDivision": "Division",
+  "profileBranch": "Branch",
+  "profileArea": "Area",
+  "profileTotalOf": "Total {category}",
+  "@profileTotalOf": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "profileChartLabel": "Chart of the last {count} months. {summary}.",
+  "@profileChartLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "profileChartRange": "From {from} to {to}",
+  "@profileChartRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "workstationTotal": "Total",
+  "workstationTapToWiden": "Tap a column with » to see it in full.",
+  "workstationSwipe": "Swipe the table to see every column; tap « to narrow a column.",
+  "scrollMoreLeft": "More to the left",
+  "scrollMoreRight": "More to the right",
+  "missedMore": "{count, plural, =1{1 more notification} other{{count} more notifications}}",
+  "@missedMore": {
+    "description": "One notification standing for the rest when many were missed at once",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "religionTitle": "Your religion",
+  "religionBody": "MIZAN uses this for features like the adzan at prayer times.",
+  "religionNotSaved": "Couldn't save. Please try again.",
+  "religionNotLoaded": "Couldn't load the list. Check your connection and try again.",
+  "dashOther": "Other",
+  "dashReasonDataWrong": "Data looks wrong",
+  "dashReasonNotLoading": "Doesn't load",
+  "dashReasonFilter": "Filter not right for me",
+  "dashReasonOther": "Something else",
+  "dashBubbleStart": "Let's check your reports!",
+  "dashBubbleKeepGoing": "Keep going!",
+  "dashBubbleNice": "Nice work!",
+  "dashEveryCategory": "That's every category",
+  "dashLastOpened": "Last opened",
+  "dashSearchNoMatch": "No dashboards match \"{query}\".",
+  "@dashSearchNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "dashDidYouMean": "Did you mean ",
+  "dashAllIn": "All in {category}",
+  "@dashAllIn": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "dashSeeAllResults": "See all {count} results for \"{query}\"",
+  "@dashSeeAllResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecentlyViewed": "Recently viewed",
+  "dashCategories": "Categories",
+  "dashSearchHint": "Type a dashboard name, a category or a word from its description.",
+  "dashSearch": "Search dashboards",
+  "dashReportNotOpened": "Couldn't open the report.",
+  "dashFilterFailed": "Couldn't apply the filter.",
+  "dashReportSent": "Thanks. Your report was sent to the admin.",
+  "dashReportProblem": "Report a problem",
+  "dashFilterAll": "All",
+  "dashFilterSearch": "Search {filter}",
+  "@dashFilterSearch": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "dashHiddenUntilFinished": "Hidden from users until it is finished.",
+  "dashHiddenCheckFinish": "Hidden from users. Check it, then tap Finish.",
+  "dashBeingUpdated": "This dashboard is being updated. The numbers may change soon.",
+  "@dashBeingUpdated": {
+    "description": "Banner on an open dashboard its maintainers just took down to update"
+  },
+  "dashUpdated": "This dashboard was updated.",
+  "dashReload": "Reload",
+  "maintFinish": "Finish",
+  "dashReportTooMany": "You've sent several reports already. Try again later.",
+  "dashReportFailed": "Couldn't send the report. Check your connection and try again.",
+  "dashReportWhat": "What did you see? (optional)",
+  "dashAddScreenshot": "Add screenshot",
+  "dashSending": "Sending…",
+  "dashSendReport": "Send report",
+  "dashScreenshot": "Screenshot",
+  "dashScreenshotAttached": "Screenshot attached",
+  "dashRemoveScreenshot": "Remove screenshot",
+  "dashNotLoaded": "Couldn't load the dashboards.",
+  "dashNoResults": "No results for \"{query}\"",
+  "@dashNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "dashResults": "{count, plural, =1{1 result for \"{query}\"} other{{count} results for \"{query}\"}}",
+  "@dashResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "dashClear": "Clear",
+  "dashTryHint": "Try \"{hint}\", or another word from the title.",
+  "@dashTryHint": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "dashTryAnother": "Try another word from the title or category.",
+  "dashShowAll": "Show all",
+  "dashLoading": "Loading dashboards",
+  "dashCategoriesHint": "Tap one to see its reports",
+  "dashMoreCategories": "More categories",
+  "dashContinueTitle": "Continue where you left off: {title}",
+  "@dashContinueTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "dashContinue": "Continue where you left off",
+  "dashEmpty": "No dashboards yet",
+  "dashEmptyBody": "Reports your admin shares with you will show up here.",
+  "dashUnavailable": "Sorry, this dashboard isn't available yet",
+  "dashUnavailableBody": "It's being checked before it opens today. Please come back a little later.",
+  "dashPreparing": "Preparing",
+  "dashBeingPrepared": "Being prepared",
+  "dashCategoryEmpty": "No reports in this category anymore.",
+  "maintNotSaved": "Couldn't save. Check your connection.",
+  "maintIsLive": "\"{title}\" is live for users.",
+  "@maintIsLive": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "maintFinishAllTitle": "Finish all {count} dashboards?",
+  "@maintFinishAllTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maintFinishAllBody": "Users will see them again right away. Only do this after you have checked each one.",
+  "maintFinishAll": "Finish all",
+  "maintAllLive": "All your dashboards are live for users.",
+  "maintIsHidden": "\"{title}\" is hidden until you tap Finish.",
+  "@maintIsHidden": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "maintNoneAssigned": "No dashboards are assigned to you.",
+  "maintFinishAllCount": "Finish all ({count})",
+  "@maintFinishAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maintDailyTakedown": "Taken down every day at 06:00 WIB.",
+  "maintNextTakedown": "Next takedown {time}.",
+  "@maintNextTakedown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maintHidden": "Hidden from users",
+  "maintHiddenSince": "Hidden from users since {time}",
+  "@maintHiddenSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maintLive": "Live for users",
+  "maintCheck": "Check",
+  "maintTakeDown": "Take down",
+  "maintTakeDownTitle": "Take down \"{title}\"?",
+  "@maintTakeDownTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "maintTakeDownBody": "Users will see \"not available yet\" until every maintainer taps Finish.",
+  "maintReason": "Reason (optional)",
+  "maintReasonHint": "e.g. Data not updated yet",
+  "homeWaitingOthers": "{count, plural, =1{1 dashboard waits for another maintainer} other{{count} dashboards wait for other maintainers}}",
+  "@homeWaitingOthers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWaitingOthersHint": "You checked yours. They come back once the others tap Finish.",
+  "maintReports": "Reports",
+  "@maintReports": {
+    "description": "Section of the maintenance page with the problems users reported"
+  },
+  "maintReportFrom": "From {name} · {time}",
+  "@maintReportFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maintReportWaiting": "Taken down. This report closes once the dashboard is back for users.",
+  "maintReportClosed": "Report closed. {name} has been told.",
+  "@maintReportClosed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBoxOpen": "Open",
+  "chatAnsweringAs": "Employees see you as {name}.",
+  "@chatAnsweringAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeChatsAnswered": "No unread chats",
+  "homeChatsUnread": "{count} chats waiting for your reply",
+  "@homeChatsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeChatsOpen": "{count} open",
+  "@homeChatsOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNoReports": "No open reports",
+  "homeReportsHelpdesk": "As the helpdesk you get every dashboard report.",
+  "maintFollowUp": "Follow up",
+  "maintFollowUpTitle": "Follow up for {name}",
+  "@maintFollowUpTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "maintFollowUpHint": "What has been done or happens next",
+  "maintFollowUpSend": "Send",
+  "maintFollowUpSent": "Sent. {name} has been told.",
+  "@maintFollowUpSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "maintFinishReport": "Finish",
+  "maintFinishReportTitle": "Finish this report?",
+  "maintFinishReportBody": "{name} will hear the report is done.",
+  "@maintFinishReportBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "maintFinishNote": "Message for the reporter (optional)",
+  "maintReplyYou": "You",
+  "maintCantOpen": "You can't open this dashboard.",
+  "maintReportTakenDown": "\"{title}\" is hidden. The report closes once it's back.",
+  "@maintReportTakenDown": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "maintCheckedWaiting": "Checked. \"{title}\" comes back once {names} also tap Finish.",
+  "@maintCheckedWaiting": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "maintYouChecked": "You checked · waiting for {names}",
+  "@maintYouChecked": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "maintAllChecked": "Checked. Dashboards you share come back once their other maintainers tap Finish.",
+  "maintReportPhoto": "Screenshot from the reporter",
+  "homeReportsNew": "{count, plural, =1{1 new report} other{{count} new reports}}",
+  "@homeReportsNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "linkOpenTitle": "Open this link?",
+  "linkOpenBody": "This opens outside MIZAN.",
+  "linkNotOpened": "Couldn't open the link.",
+  "channelGeneral": "Campaigns, race updates and other news",
+  "channelChat": "New chat messages",
+  "channelAdzan": "The call to prayer at each prayer time",
+  "animationUnavailable": "Animation unavailable",
+  "listNotLoaded": "Couldn't load the list.",
+  "listNoMatches": "No matches.",
+  "photoTake": "Take photo",
+  "photoGallery": "Choose from gallery",
+  "photoCameraDenied": "Can't open the camera. Check the camera permission.",
+  "photoLibraryDenied": "Can't open your photos. Check the photo permission.",
+  "photoWrongType": "Only JPEG, PNG or WebP photos can be sent.",
+  "photoTooLarge": "This photo is too large.",
+  "photoUnusable": "Couldn't use this photo. Try another one.",
+  "photoAdjust": "Adjust photo",
+  "photoAdjustHint": "Drag to move, pinch to zoom",
+  "photoUse": "Use photo",
+  "photoNotOpened": "Can't open this photo.",
+  "lockStoreNotOpened": "Couldn't open the store.",
+  "commonLoading": "Loading…",
+  "chatStatusWaiting": "Waiting",
+  "chatStatusActive": "In progress",
+  "chatStatusClosed": "Closed",
+  "chatSystem": "System",
+  "chatLogOpened": "{who} started the chat",
+  "@chatLogOpened": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogClaimed": "{who} took the chat",
+  "@chatLogClaimed": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogTransferRequested": "{who} offered a transfer to {agent}",
+  "@chatLogTransferRequested": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogTransferAccepted": "{who} accepted the transfer from {agent}",
+  "@chatLogTransferAccepted": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogTransferDeclined": "{who} declined the transfer",
+  "@chatLogTransferDeclined": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogTransferExpired": "Transfer to {agent} was not answered",
+  "@chatLogTransferExpired": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogTransferCancelled": "Transfer to {agent} was cancelled",
+  "@chatLogTransferCancelled": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogReleased": "{who} put it back in the queue",
+  "@chatLogReleased": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogClosed": "{who} closed the chat",
+  "@chatLogClosed": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogReopened": "{who} reopened the chat",
+  "@chatLogReopened": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLogReassigned": "{who} assigned the chat to {agent}",
+  "@chatLogReassigned": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBoxClosed": "Closed",
+  "chatError": "Something went wrong ({status}).",
+  "@chatError": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "chatHistory": "Handling history",
+  "chatNoHistory": "No history yet.",
+  "chatConnecting": "Connecting…",
+  "chatNoneMine": "You're not handling any chats.",
+  "chatNoneClosed": "No closed chats yet.",
+  "chatDoneTitle": "Mark as done?",
+  "chatCloseTitle": "Close this chat?",
+  "chatDoneBody": "If you still have a question, send another message to reopen it.",
+  "chatCloseBody": "The requester can reopen it by sending a message.",
+  "chatMarkDone": "Mark as done",
+  "chatClose": "Close",
+  "chatClosed": "Chat closed.",
+  "chatSendAgain": "Send again",
+  "chatDelete": "Delete message",
+  "chatTitle": "Chat",
+  "chatFirstMessage": "Your first message goes to the queue",
+  "chatCloseMenu": "Close chat",
+  "chatFromHelpBot": "From the help bot: {question}. The answer didn't help them.",
+  "@chatFromHelpBot": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "chatIsClosed": "This chat is closed.",
+  "chatAfterHelp": "You read \"{question}\". Tell us what is still wrong and an agent will reply here.",
+  "@chatAfterHelp": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWriteQuestion": "Write your question. An agent will reply here.",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "chatSendPhoto": "Send photo",
+  "chatCaption": "Add a caption…",
+  "chatSend": "Send",
+  "chatYou": "You: {text}",
+  "@chatYou": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "chatInternalNote": "Internal note",
+  "chatInternalNoteBy": "Internal note · {name}",
+  "@chatInternalNoteBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotSent": "Not sent. Tap for options.",
+  "chatNotSentBecause": "Not sent: {reason}",
+  "@chatNotSentBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPhoto": "Photo",
+  "chatLoadAgain": "Load again",
+  "chatPhotoNotLoaded": "Can't load this photo.",
+  "chatTickSending": "Sending",
+  "chatTickFailed": "Failed",
+  "chatTickRead": "Read",
+  "chatTickDelivered": "Delivered",
+  "chatTickSent": "Sent",
+  "chatSendAPhoto": "Send a photo",
+  "chatWriteNote": "Write an internal note…",
+  "chatWriteMessage": "Write a message…",
+  "chatSaveNote": "Save note",
+  "chatReply": "Reply",
+  "helpMainMenu": "Main menu",
+  "helpYesThanks": "Yes, thanks",
+  "helpNo": "No",
+  "helpAnotherQuestion": "Another question",
+  "helpTheCallCenter": "the Call Center",
+  "helpSearch": "Search",
+  "helpTypeQuestion": "Type your question…",
+  "helpBackToAnswers": "Back to the answers",
+  "helpWriteTo": "Write to {desk}",
+  "@helpWriteTo": {
+    "placeholders": {
+      "desk": {
+        "type": "String"
+      }
+    }
+  },
+  "helpDone": "Done",
+  "helpOtherTopic": "Pick another topic",
+  "helpEscalate": "Sorry that didn't help. I'll connect you to {desk}. Tell them what's still wrong and an agent will reply.",
+  "@helpEscalate": {
+    "placeholders": {
+      "desk": {
+        "type": "String"
+      }
+    }
+  },
+  "helpGlad": "Glad I could help. Anything else?",
+  "helpDidItAnswer": "Did this answer your question?",
+  "helpMightBe": "This might be what you need:",
+  "helpAnswersAgain": "Here are those answers again:",
+  "helpNotFound": "I couldn't find that. Try other words, or look through a topic.",
+  "helpCommonQuestions": "Common questions about {topic}:",
+  "@helpCommonQuestions": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "helpGreeting": "Hi {name}! What do you need help with? Pick a topic or type your question below.",
+  "@helpGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpNoTopics": "Hi {name}! There are no help topics for you yet.",
+  "@helpNoTopics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpWhatElse": "What else can I help with?",
+  "helpThere": "there",
+  "helpNotLoaded": "Couldn't load help.",
+  "helpYourChats": "Your chats",
+  "helpIntro": "Answers to common questions. A call center takes over when they don't help.",
+  "helpStartOver": "Start over",
+  "helpBotName": "MIZAN Assistant",
+  "helpTyping": "Typing",
+  "raceScopeMyRole": "My Role",
+  "raceScopeTopPerson": "Top Person",
+  "raceMetricPosition": "Position",
+  "raceMetricAcquisition": "Acquisition",
+  "raceMetricAverageBalance": "Average Balance",
+  "raceMetricReward": "Reward",
+  "raceYouToday": "Your position today",
+  "raceYouTodayAll": "Your position today (all roles)",
+  "raceYouSeason": "Your season position",
+  "raceYouSeasonAll": "Your season position (all roles)",
+  "raceToday": "Today",
+  "raceTopChampions": "Top Champions",
+  "raceUpdated": "{date} · updated {time}",
+  "@raceUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "raceNotRanked": "Not ranked yet",
+  "raceRankOf": "#{rank} of {total}",
+  "@raceRankOf": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "raceYou": "You",
+  "raceLeadsBy": "{name} leads by {amount}",
+  "@raceLeadsBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "raceMonthlyTrend": "Monthly {metric} Trend",
+  "@raceMonthlyTrend": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "raceTop3AndYou": "Top 3 + you · {unit}",
+  "@raceTop3AndYou": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "raceUnitTrillion": "in trillion Rupiah",
+  "raceUnitBillion": "in billion Rupiah",
+  "raceUnitMillion": "in million Rupiah",
+  "raceUnitThousand": "in thousand Rupiah",
+  "raceUnitRupiah": "in Rupiah",
+  "raceNotLoaded": "Couldn't load the race data.",
+  "racePlaceNotOpened": "Couldn't open {name}'s place.",
+  "@racePlaceNotOpened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "raceSeeRanking": "See the ranking",
+  "raceBackToTop": "Back to top",
+  "raceNoData": "No race data yet.\nUpload the reports on the admin Race Data page.",
+  "racePodium": "Today's Podium",
+  "raceSeason": "Season {year}",
+  "@raceSeason": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "racePeople": "{scope} · {count} people",
+  "@racePeople": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "raceRankBy": "Rank by",
+  "raceFindSales": "Find sales",
+  "raceIntroLabel": "Top Champions intro. Tap to skip.",
+  "raceTapToSkip": "Tap to skip",
+  "raceSearchHint": "Name or sales code",
+  "raceSearchFailed": "Couldn't search right now.",
+  "raceSearchPrompt": "Type a name or sales code.",
+  "raceSearchNone": "Nobody found in this ranking.",
+  "raceYouName": "You ({name})",
+  "@raceYouName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerImsak": "Imsak",
+  "prayerFajr": "Fajr",
+  "prayerSunrise": "Sunrise",
+  "prayerDhuha": "Dhuha",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "prayerItsTime": "It's time for {prayer} · {city}",
+  "@prayerItsTime": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimesLabel": "PRAYER TIMES",
+  "prayerNextLabel": "NEXT PRAYER",
+  "prayerNow": "now",
+  "prayerInHours": "in {h}h {m}m",
+  "@prayerInHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerInMinutes": "in {m}m",
+  "@prayerInMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerInSeconds": "in {m}m {s}s",
+  "@prayerInSeconds": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerFindingLocation": "Finding your location…",
+  "prayerTapChooseCity": "Tap to choose your city",
+  "prayerLoading": "Loading prayer times…",
+  "prayerNotLoaded": "Couldn't load times. Tap to retry.",
+  "prayerChooseYourCity": "Choose your city",
+  "prayerSearchCity": "Search city or regency",
+  "prayerChooseCity": "Choose city",
+  "prayerSemantics": "Prayer times, {location}. {next}, {countdown}. Tap to change city.",
+  "@prayerSemantics": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      },
+      "countdown": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerYourLocation": "Your location",
+  "@prayerYourLocation": {
+    "description": "A spot the phone couldn't name, on the prayer card"
+  },
+  "prayerSourceTitle": "Where the times come from",
+  "@prayerSourceTitle": {
+    "description": "Title of the prayer time source sheet, and label of the info button on the prayer card"
+  },
+  "prayerSourceKemenag": "Official Kemenag RI times",
+  "prayerSourceKemenagBody": "For {city}, from the Kemenag list of cities (via myquran.com). The city follows your location and changes when you move more than 30 km.",
+  "@prayerSourceKemenagBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerSourceManualBody": "For {city}, the city you picked. When you move more than 30 km away, the times follow your location again.",
+  "@prayerSourceManualBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerSourceCalculated": "Calculated from your location",
+  "prayerSourceCalculatedBody": "{place} didn't match a city in the Kemenag list, so the times are calculated from your GPS coordinates with Kemenag's criteria (Fajr at 20°, Isha at 18°). They can be about a minute off the official times.",
+  "@prayerSourceCalculatedBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerChangeCity": "Change city",
+  "prayerChooseKemenagCity": "Pick a Kemenag city",
+  "prayerFollowLocation": "Follow my location",
+  "@prayerFollowLocation": {
+    "description": "Goes back from a hand-picked city to the phone's location"
+  },
+  "prayerLocationUnavailable": "Location unavailable. Turn on location and allow MIZAN to use it.",
+  "inboxNotLoaded": "Couldn't load your notifications.",
+  "inboxMarkAllRead": "Mark all read",
+  "inboxEmpty": "No notifications yet.\nReminders and news from your admin show up here.",
+  "loginRamadan": "Ramadan\nMubarak.",
+  "loginRamadanMessage": "Wishing you a blessed fast.",
+  "loginNyepi": "Happy\nNyepi.",
+  "loginNyepiMessage": "Saka New Year {year}. Peace for all.",
+  "@loginNyepiMessage": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "loginImlek": "Gong Xi\nFa Cai.",
+  "loginImlekMessage": "Wishing you a more successful year.",
+  "loginImlekLabel": "LUNAR NEW YEAR",
+  "loginChineseYear": "{element} {animal}",
+  "@loginChineseYear": {
+    "placeholders": {
+      "animal": {
+        "type": "String"
+      },
+      "element": {
+        "type": "String"
+      }
+    }
+  },
+  "zodiacRat": "Rat",
+  "zodiacOx": "Ox",
+  "zodiacTiger": "Tiger",
+  "zodiacRabbit": "Rabbit",
+  "zodiacDragon": "Dragon",
+  "zodiacSnake": "Snake",
+  "zodiacHorse": "Horse",
+  "zodiacGoat": "Goat",
+  "zodiacMonkey": "Monkey",
+  "zodiacRooster": "Rooster",
+  "zodiacDog": "Dog",
+  "zodiacPig": "Pig",
+  "elementWood": "Wood",
+  "elementFire": "Fire",
+  "elementEarth": "Earth",
+  "elementMetal": "Metal",
+  "elementWater": "Water",
+  "rupiahThousand": "K",
+  "rupiahMillion": "M",
+  "rupiahBillion": "B",
+  "rupiahTrillion": "T",
+  "decimalSeparator": ".",
+  "profileTutorial": "Tutorial",
+  "profileArrangeHome": "Arrange Home",
+  "homePartsHint": "Drag to change the order. Switch off what you don't need.",
+  "homePartsPrayer": "Prayer times",
+  "homePartsCampaigns": "Campaign banners",
+  "homePartsReset": "Reset",
+  "homePartsSaveFailed": "Couldn't save. Please try again.",
+  "homePartsDrag": "Drag to move {part}",
+  "@homePartsDrag": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorialSkip": "Skip",
+  "tutorialNext": "Next",
+  "tutorialDone": "Got it",
+  "tutorialStep": "{step} of {total}",
+  "@tutorialStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tutorialPrayerTitle": "Prayer times",
+  "tutorialPrayerBody": "Counts down to the next prayer in your city. Tap the card to change the city.",
+  "tutorialPrayerAdzan": "The adzan plays at each of the five prayers, even with the app closed. Turn it off any time in My Profile.",
+  "tutorialRaceTitle": "Your race today",
+  "tutorialRaceBody": "Your rank and Rupiah volume in your role today, and who is leading. Tap to open the full Race.",
+  "tutorialHelpTitle": "Need help?",
+  "tutorialHelpBody": "Ask the MIZAN assistant anything, or go on to the Call Center. You can see this tutorial again in My Profile.",
+  "privacyTitle": "Privacy Policy",
+  "privacyUpdated": "Last updated {date}",
+  "@privacyUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNotLoaded": "Couldn't load the privacy policy.",
+  "tutorialChooseBody": "Start from the beginning, or pick one feature.",
+  "tutorialFromStart": "From the start",
+  "tutorialFromStartBody": "Home, Race, then My Profile",
+  "tutorialHomeBody": "Prayer times, your race today and help",
+  "tutorialRaceSectionBody": "Rankings, the podium and search",
+  "tutorialProfileSectionBody": "Your photo, RM Workstation and settings",
+  "tutorialRaceControlsTitle": "Set up your Race",
+  "tutorialRaceControlsBody": "Pick who to compare, switch between Today and Season, and change the order with Rank by.",
+  "tutorialRacePodiumTitle": "Top 3 Podium",
+  "tutorialRacePodiumBody": "Today's top three with their Rupiah volume. Under Season, this becomes the trend for each month.",
+  "tutorialRaceSearchTitle": "Find anyone",
+  "tutorialRaceSearchBody": "Tap to search for a name and jump straight to their row in the ranking.",
+  "tutorialProfileCardTitle": "Your profile",
+  "tutorialProfileCardBody": "Tap your photo to see it, or the camera to change it.",
+  "tutorialWorkstationTitle": "RM Workstation",
+  "tutorialWorkstationBody": "Your month-end balance and rank over the last 12 months. Tap a month on the chart to see its value.",
+  "tutorialSettingsTitle": "Settings",
+  "tutorialSettingsBody": "Change your religion, language and adzan. Help, Tutorial and Privacy Policy are here too."
+}

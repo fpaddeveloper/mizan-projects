@@ -1,0 +1,43 @@
+# Words kept as they are in every language: feature and menu names, banking
+# terms the bank uses as-is, and brands. test/l10n/arb_test.dart checks that a
+# text using one of them in English uses it in every other language too.
+# One term per line; matched as a whole word, exact case except the first
+# letter.
+
+# App and brands
+MIZAN
+Google
+Face ID
+Touch ID
+
+# Menus and features
+Home
+Dashboard
+Race
+RM Workstation
+Call Center
+My Profile
+Inbox
+Campaign
+Leaderboard
+
+# Race
+Season
+Podium
+Top 3
+Top Champions
+Top Person
+
+# Banking
+Funding
+Financing
+CASA
+CASA Lock
+Top Up
+TD
+NIP
+RM
+
+# Banking tables
+CIF
+NoA

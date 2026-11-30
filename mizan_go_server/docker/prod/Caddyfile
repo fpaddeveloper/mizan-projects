@@ -1,0 +1,55 @@
+# Satu domain untuk semuanya, di belakang Cloudflare (proxied).
+# Sertifikat: Cloudflare Origin Certificate di secrets/tls/server.crt + server.key.
+#   /sso/*          Keycloak
+#   /app/*, /apps/* Reverb (WebSocket chat)
+#   selain itu      Laravel (admin web + API), Octane di app:8000
+{
+	# Sertifikatnya tanpa nama domain, jadi Caddy jangan mencoba Let's Encrypt (gagal di belakang Cloudflare)
+	auto_https disable_certs
+}
+
+{$SITE_DOMAIN} {
+	tls /etc/caddy/certs/server.crt /etc/caddy/certs/server.key
+
+	encode zstd gzip
+
+	request_body {
+		max_size 12MB
+	}
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+	}
+
+	handle /sso* {
+		reverse_proxy keycloak:8080
+	}
+
+	@reverb path /app/* /apps/*
+	handle @reverb {
+		reverse_proxy reverb:8080
+	}
+
+	handle {
+		root * /var/www/html/public
+		@dotfiles {
+			path_regexp /\.
+			not path /.well-known/*
+		}
+		respond @dotfiles 404
+
+		# File statis (build, storage, favicon) langsung dari Caddy; selebihnya ke Octane
+		@static {
+			file
+			not path *.php
+		}
+		handle @static {
+			file_server
+		}
+		handle {
+			reverse_proxy app:8000
+		}
+	}
+}

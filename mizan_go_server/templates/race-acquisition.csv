@@ -1,0 +1,4 @@
+id,Date,marketing_name,"Volume Akuisisi","Sales Name",Jabatan,"Kode Jabatan"
+1,10/31/2026,SC0001,"112,322,004","Contoh Pegawai Satu","Relationship Manager",RM
+2,10/31/2026,SC0002,"87,500,000","Contoh Pegawai Dua","Branch Manager",BM
+3,10/31/2026,NULL,"199,822,004",-,-,-
