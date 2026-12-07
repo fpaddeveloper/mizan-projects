@@ -652,10 +652,10 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         ],
       ),
     );
-    // Dashboard and Race numbers may not be captured; the pages they open
-    // hold their own claim
+    // Race standings may not be captured: the tab, its intro, and the
+    // search sheet and tutorial drawn over it
     return SecureArea(
-      enabled: _index == _dashboardTab || _index == _raceTab || _showIntro,
+      enabled: _index == _raceTab || _showIntro,
       child: shell,
     );
   }

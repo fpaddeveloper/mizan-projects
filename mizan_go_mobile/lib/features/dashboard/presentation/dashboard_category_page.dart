@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/layout/responsive.dart';
-import '../../../core/security/screen_guard.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_theme.dart';
@@ -72,96 +71,91 @@ class _DashboardCategoryPageState extends State<DashboardCategoryPage> {
   Widget build(BuildContext context) {
     final tile = widget.tile;
     final accent = categoryTileColor(tile.color);
-    return SecureArea(
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        body: SafeArea(
-          bottom: false,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final gutter = sideGutter(
-                constraints.maxWidth,
-                ContentWidth.wide,
-              );
-              return RefreshIndicator(
-                onRefresh: _reload,
-                child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        bottom: false,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final gutter = sideGutter(constraints.maxWidth, ContentWidth.wide);
+            return RefreshIndicator(
+              onRefresh: _reload,
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(
+                      gutter - AppSpacing.md,
+                      AppSpacing.sm,
+                      gutter,
+                      AppSpacing.lg,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Row(
+                        children: [
+                          const BackButton(),
+                          CategoryTileButton(tile: tile, size: 64),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  tile.label,
+                                  style: AppText.title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                Text(
+                                  reportCount(_dashboards.length),
+                                  style: AppText.caption,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (_dashboards.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: Text(
+                          context.l10n.dashCategoryEmpty,
+                          style: AppText.caption,
+                        ),
+                      ),
+                    )
+                  else
                     SliverPadding(
                       padding: EdgeInsets.fromLTRB(
-                        gutter - AppSpacing.md,
-                        AppSpacing.sm,
                         gutter,
-                        AppSpacing.lg,
+                        0,
+                        gutter,
+                        AppSpacing.xxl,
                       ),
                       sliver: SliverToBoxAdapter(
-                        child: Row(
+                        child: ResponsiveGrid(
                           children: [
-                            const BackButton(),
-                            CategoryTileButton(tile: tile, size: 64),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    tile.label,
-                                    style: AppText.title,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  Text(
-                                    reportCount(_dashboards.length),
-                                    style: AppText.caption,
-                                  ),
-                                ],
+                            for (final (i, dashboard) in _dashboards.indexed)
+                              StaggeredEntrance(
+                                key: ValueKey(dashboard.id),
+                                index: i,
+                                child: DashboardCard(
+                                  dashboard: dashboard,
+                                  accent: accent,
+                                  onTap: () => _open(dashboard),
+                                ),
                               ),
-                            ),
                           ],
                         ),
                       ),
                     ),
-                    if (_dashboards.isEmpty)
-                      SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: Center(
-                          child: Text(
-                            context.l10n.dashCategoryEmpty,
-                            style: AppText.caption,
-                          ),
-                        ),
-                      )
-                    else
-                      SliverPadding(
-                        padding: EdgeInsets.fromLTRB(
-                          gutter,
-                          0,
-                          gutter,
-                          AppSpacing.xxl,
-                        ),
-                        sliver: SliverToBoxAdapter(
-                          child: ResponsiveGrid(
-                            children: [
-                              for (final (i, dashboard) in _dashboards.indexed)
-                                StaggeredEntrance(
-                                  key: ValueKey(dashboard.id),
-                                  index: i,
-                                  child: DashboardCard(
-                                    dashboard: dashboard,
-                                    accent: accent,
-                                    onTap: () => _open(dashboard),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              );
-            },
-          ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
