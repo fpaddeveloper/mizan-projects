@@ -15,8 +15,22 @@ Backend + halaman admin Mizan (Laravel 13, Livewire 4, Tailwind 4), dengan login
 - Keycloak adalah sumber data utama user (nama, email, NIP, job title, marketing name/sales code, branch, role, foto). Laravel menyimpan salinannya.
 - Role Mizan: `super_admin`, `admin`, `user` (client role `mizan` di Keycloak).
 
-Instalasi di server baru: [../README.md](../README.md) bagian A
-Menjalankan di laptop (development): [../README.md](../README.md) bagian A9
+Instalasi di server baru: [../docs/README.md](../docs/README.md) bagian A
+Menjalankan di laptop (development): [../docs/README.md](../docs/README.md) bagian A9
+
+## Push notification
+
+Server mengirim push lewat Firebase Cloud Messaging (`app/Chat/Push/FcmClient.php`, service account di
+`secrets/firebase-service-account.json`) ke **semua HP yang punya token**, Android maupun iPhone:
+
+- notifikasi dari admin dan dari fitur (`app/Jobs/SendPushNotification.php`);
+- chat (`app/Jobs/SendChatPush.php`);
+- reminder harian (`app/Jobs/SendReminderPush.php`). Reminder hanya berlaku sampai 30 menit setelah jamnya, jadi HP
+  yang mati tidak berbunyi untuk reminder yang sudah lewat.
+
+**Untuk iPhone, server sudah siap untuk APNs.** iPhone baru punya token setelah APNs diaktifkan di aplikasi
+([../docs/README.md](../docs/README.md) bagian B4b). Sampai saat itu, iPhone memakai `GET /api/notifications/missed`
+dan `GET /api/reminders`. Kedua endpoint itu tetap dibiarkan untuk versi aplikasi yang belum punya APNs.
 
 ## Versi
 

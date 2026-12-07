@@ -24,6 +24,16 @@ dan key chat diambil dari server saat aplikasi berjalan.
 Urutan yang disarankan: **pasang server dulu** (bagian A), lalu **build aplikasi** yang mengarah ke server itu
 (bagian B).
 
+### Status push notification
+
+| Platform | Status | Yang perlu dilakukan |
+|---|---|---|
+| Android | Siap | Pasang file Firebase di server (A4) dan aplikasi (B4) |
+| iPhone | **Kode sudah siap untuk APNs**, belum diaktifkan | Butuh akun Apple Developer Program perusahaan, lalu ikuti B4b. **Tidak perlu mengubah kode** |
+
+Selama APNs belum aktif, iPhone tetap mendapat notifikasi: aplikasi menanyakan notifikasi yang terlewat ke server,
+dan memasang reminder harian sendiri. Setelah APNs aktif, aplikasi beralih sendiri ke push, sama seperti Android.
+
 ### Ringkasan instalasi server
 
 ```bash
