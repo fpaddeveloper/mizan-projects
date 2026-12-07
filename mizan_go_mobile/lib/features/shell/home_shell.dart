@@ -12,6 +12,7 @@ import '../../core/push/local_notifications.dart';
 import '../../core/push/push_service.dart';
 import '../../core/realtime/app_realtime.dart';
 import '../../core/realtime/live_updates.dart';
+import '../../core/security/screen_guard.dart';
 import '../../core/widgets/app_bottom_nav.dart';
 import '../../core/widgets/notice_banner.dart';
 import '../campaign/application/campaign_controller.dart';
@@ -579,7 +580,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       ],
     );
     // Back leaves the app only from Home; elsewhere it goes to the tab before
-    return PopScope(
+    final shell = PopScope(
       canPop: _index == _homeTab && !_showIntro && _tour == null,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
@@ -650,6 +651,12 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             ),
         ],
       ),
+    );
+    // Dashboard and Race numbers may not be captured; the pages they open
+    // hold their own claim
+    return SecureArea(
+      enabled: _index == _dashboardTab || _index == _raceTab || _showIntro,
+      child: shell,
     );
   }
 }

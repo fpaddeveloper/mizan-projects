@@ -59,6 +59,7 @@ dependencies:
   mizan_prayer:
     path: packages/mizan_prayer
   workmanager: ^0.10.10
+  no_screenshot: ^2.0.1
 
 dev_dependencies:
   flutter_test:

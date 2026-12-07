@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../core/net/http_json.dart';
+import '../../../core/security/screen_guard.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
@@ -248,66 +249,68 @@ class _DashboardViewerPageState extends State<DashboardViewerPage> {
     final filters = widget.dashboard.filters;
     final progress = _progress;
     final error = _error;
-    return Scaffold(
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _TopPanel(
-            title: widget.dashboard.title,
-            onReport: _report,
-            filters: [
-              if (!_unavailable)
-                for (final f in filters)
-                  _FilterButton(
-                    filter: f,
-                    selected: _selections[f.paramId],
-                    onChanged: (value) => _pick(f, value),
-                  ),
-            ],
-          ),
-          SizedBox(
-            height: 2,
-            child: progress == null
-                ? null
-                : LinearProgressIndicator(
-                    value: progress == 0 ? null : progress,
-                    backgroundColor: Colors.transparent,
-                  ),
-          ),
-          if (_update != _Update.none && !_unavailable)
-            _UpdateBanner(
-              update: _update,
-              onReload: () {
-                setState(() => _update = _Update.none);
-                _reload();
-              },
-            ),
-          if (_hiddenFromUsers && !_unavailable)
-            _HiddenBanner(
-              finishing: _finishing,
-              onFinish: widget.onFinish == null ? null : _finish,
-            ),
-          Expanded(
-            child: _unavailable
-                ? DashboardUnavailable(
-                    onRetry: progress == null ? _recheck : null,
-                  )
-                : error != null
-                ? Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(error, style: AppText.caption),
-                        TextButton(
-                          onPressed: _reload,
-                          child: Text(context.l10n.commonTryAgain),
-                        ),
-                      ],
+    return SecureArea(
+      child: Scaffold(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _TopPanel(
+              title: widget.dashboard.title,
+              onReport: _report,
+              filters: [
+                if (!_unavailable)
+                  for (final f in filters)
+                    _FilterButton(
+                      filter: f,
+                      selected: _selections[f.paramId],
+                      onChanged: (value) => _pick(f, value),
                     ),
-                  )
-                : WebViewWidget(controller: _web),
-          ),
-        ],
+              ],
+            ),
+            SizedBox(
+              height: 2,
+              child: progress == null
+                  ? null
+                  : LinearProgressIndicator(
+                      value: progress == 0 ? null : progress,
+                      backgroundColor: Colors.transparent,
+                    ),
+            ),
+            if (_update != _Update.none && !_unavailable)
+              _UpdateBanner(
+                update: _update,
+                onReload: () {
+                  setState(() => _update = _Update.none);
+                  _reload();
+                },
+              ),
+            if (_hiddenFromUsers && !_unavailable)
+              _HiddenBanner(
+                finishing: _finishing,
+                onFinish: widget.onFinish == null ? null : _finish,
+              ),
+            Expanded(
+              child: _unavailable
+                  ? DashboardUnavailable(
+                      onRetry: progress == null ? _recheck : null,
+                    )
+                  : error != null
+                  ? Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(error, style: AppText.caption),
+                          TextButton(
+                            onPressed: _reload,
+                            child: Text(context.l10n.commonTryAgain),
+                          ),
+                        ],
+                      ),
+                    )
+                  : WebViewWidget(controller: _web),
+            ),
+          ],
+        ),
       ),
     );
   }
