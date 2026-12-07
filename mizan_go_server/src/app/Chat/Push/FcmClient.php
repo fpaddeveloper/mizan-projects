@@ -45,11 +45,16 @@ class FcmClient
     /**
      * Sends a different notification to each device.
      *
-     * @param  list<array{token: string, title: string, body: string, data: array<string, string>, channel?: string, group?: string|null}>  $messages
+     * A message with `expires_at` (unix time) is dropped by Firebase and Apple for a phone that is off or offline until
+     * then, so it never rings late; one already past is not sent at all.
+     *
+     * @param  list<array{token: string, title: string, body: string, data: array<string, string>, channel?: string, group?: string|null, expires_at?: int}>  $messages
      * @return string[] tokens Firebase no longer knows (app removed or token expired)
      */
     public function sendEach(array $messages): array
     {
+        $now = time();
+        $messages = array_values(array_filter($messages, fn (array $m) => ! isset($m['expires_at']) || $m['expires_at'] > $now));
         if (! $this->enabled() || $messages === []) {
             return [];
         }
@@ -64,13 +69,15 @@ class FcmClient
                     'token' => $m['token'],
                     'notification' => ['title' => $m['title'], 'body' => $m['body']],
                     'data' => $m['data'],
-                    'android' => [
+                    'android' => array_filter([
                         'priority' => 'high',
+                        'ttl' => isset($m['expires_at']) ? max(0, $m['expires_at'] - $now).'s' : null,
                         'notification' => array_filter(['channel_id' => $m['channel'] ?? 'general', 'sound' => 'mizan', 'tag' => $m['group'] ?? null]),
-                    ],
-                    'apns' => [
+                    ], fn ($v) => $v !== null),
+                    'apns' => array_filter([
+                        'headers' => isset($m['expires_at']) ? ['apns-expiration' => (string) $m['expires_at']] : null,
                         'payload' => ['aps' => array_filter(['sound' => 'mizan.caf', 'thread-id' => $m['group'] ?? null])],
-                    ],
+                    ], fn ($v) => $v !== null),
                 ],
             ]),
             $messages,

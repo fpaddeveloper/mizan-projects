@@ -1,5 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mizan_go_mobile/core/push/daily_reminders.dart';
+import 'package:mizan_go_mobile/core/push/local_notifications.dart';
+
+class _FakeNotifications implements LocalNotifications {
+  final cancelled = <int>[];
+
+  @override
+  Future<bool> init() async => true;
+
+  @override
+  Future<void> cancelWhere(bool Function(int id) test) async {
+    cancelled.addAll([2000, 2500, 2999, 3000].where(test));
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 void main() {
   final now = DateTime.utc(2026, 11, 23, 2);
@@ -63,4 +79,27 @@ void main() {
 
     expect(asked, isFalse);
   });
+
+  test(
+    'once the server pushes to this phone, nothing is booked here',
+    () async {
+      var asked = false;
+      final notes = _FakeNotifications();
+      final reminders = DailyReminders(
+        fetch: () async {
+          asked = true;
+          return null;
+        },
+        notifications: notes,
+        enabled: true,
+        pushReady: () async => true,
+      );
+
+      await reminders.sync();
+
+      expect(asked, isFalse);
+      // Only the reminders' own range, not the missed notifications' (3000+)
+      expect(notes.cancelled, [2000, 2500, 2999]);
+    },
+  );
 }

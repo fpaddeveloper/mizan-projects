@@ -9,9 +9,9 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 
 /**
- * Daily reminders. Android phones get them as pushes when they are due (sendDue, every
- * minute). iPhones can't get pushes without an Apple developer account yet, so the app
- * books them as local notifications from forUser(), filled when it last opened.
+ * Daily reminders. Phones with a push token get them as pushes when they are due (sendDue, every minute): every
+ * Android phone, and iPhones once Apple push (APNs) is set up for the app. Until then the app books them on the
+ * iPhone itself from forUser(), filled when it last opened.
  */
 class Reminders
 {
@@ -35,8 +35,11 @@ class Reminders
             if ($claimed === 0) {
                 continue;
             }
+            // Rings until LATE_MINUTES after its time, like the window it is sent in, and not after
+            [$hour, $minute] = array_map('intval', explode(':', $reminder->send_time));
+            $expiresAt = $now->timezone(config('push.timezone'))->setTime($hour, $minute)->addMinutes(PushReminder::LATE_MINUTES)->getTimestamp();
             $reminder->audienceOf()->query()->select('id')->orderBy('id')
-                ->chunkById(config('push.chunk'), fn ($users) => SendReminderPush::dispatch($reminder->id, $users->pluck('id')->all()));
+                ->chunkById(config('push.chunk'), fn ($users) => SendReminderPush::dispatch($reminder->id, $users->pluck('id')->all(), $expiresAt));
             $sent++;
         }
 

@@ -301,7 +301,7 @@ emulator Android jalankan dulu `adb reverse tcp:8080 tcp:8080` dan `adb reverse 
 |---|---|---|
 | Application ID / Bundle ID | `android/app/build.gradle.kts`, Xcode | Sekarang `com.mizan.go`. Tidak bisa diganti setelah terbit di store |
 | Firebase Android | `android/app/google-services.json` | Dari Firebase Console, project yang sama dengan server (A4) |
-| Firebase iOS | `ios/Runner/GoogleService-Info.plist` | Idem, plus APNs key di Firebase Console → Cloud Messaging |
+| Firebase iOS | `ios/Runner/GoogleService-Info.plist` | Idem; push ke iPhone juga butuh APNs, lihat B4b |
 | Keystore Android | `android/key.properties` + file `.jks` | Lihat B4a di bawah |
 | Apple Team dan signing | Xcode → Runner → Signing & Capabilities | Pilih Team milik perusahaan. Team ID belum diisi |
 | Versi | `pubspec.yaml` (`version: x.y.z+build`) | Naikkan angka build setiap upload |
@@ -356,6 +356,38 @@ android {
 Cek dengan `keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab`: sertifikatnya harus
 milik keystore tadi, bukan `CN=Android Debug`. Saat upload pertama di Play Console, biarkan **Play App Signing**
 aktif.
+
+### B4b. Push ke iPhone (APNs)
+
+Selama APNs belum aktif, iPhone tetap mendapat semua pemberitahuan dengan cara lain:
+
+- aplikasi menanyakan notifikasi yang terlewat ke server setiap dibuka dan di latar belakang;
+- aplikasi memasang reminder harian sendiri di iPhone.
+
+Kode aplikasi dan server sudah siap untuk APNs. Yang dibutuhkan hanya akun **Apple Developer Program** milik
+perusahaan dan langkah berikut, sekali saja:
+
+1. **Buat APNs key.** Di [developer.apple.com](https://developer.apple.com) → Certificates, Identifiers & Profiles →
+   Keys → **+**, centang *Apple Push Notifications service (APNs)*. Unduh file `.p8` (hanya bisa diunduh sekali),
+   lalu catat **Key ID** dan **Team ID**. Simpan file itu di vault perusahaan.
+2. **Pasang di Firebase.** Firebase Console → Project settings → Cloud Messaging → *Apple app configuration* →
+   upload file `.p8` dengan Key ID dan Team ID tadi. Project Firebase harus sama dengan server (A4).
+3. **Aktifkan Push Notifications di Xcode.** Runner → Signing & Capabilities → pilih Team perusahaan →
+   **+ Capability** → *Push Notifications*. Xcode menambahkan `aps-environment` ke `ios/Runner/Runner.entitlements`.
+   *Background Modes → Remote notifications* sudah aktif di `Info.plist`.
+4. **Pasang `ios/Runner/GoogleService-Info.plist`** dari Firebase Console (B4), lalu build dan upload versi baru.
+
+Setelah versi itu terpasang, iPhone mendaftarkan token push ke server sendiri, lalu:
+
+- pengecekan notifikasi terlewat berhenti;
+- reminder yang dipasang di HP dibatalkan;
+- server mengirim notifikasi, chat dan reminder harian sebagai push, sama seperti ke Android.
+
+Reminder hanya berbunyi sampai 30 menit setelah jamnya. HP yang mati lebih lama tidak berbunyi untuk reminder yang
+sudah lewat, sama seperti adzan.
+
+`aps-environment` sengaja belum ada di repository: dengan Apple ID pribadi (personal team), build yang memakai
+entitlement itu gagal ditandatangani, sehingga build ke iPhone untuk demo tidak bisa dipasang.
 
 ### B5. Build release
 

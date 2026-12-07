@@ -87,7 +87,9 @@ class PushReminderTest extends TestCase
         $this->assertSame(0, app(Reminders::class)->sendDue($this->monday('08:06')));
 
         Queue::assertPushed(SendReminderPush::class, 1);
-        Queue::assertPushed(SendReminderPush::class, fn (SendReminderPush $job) => $job->userIds === [$andi->id]);
+        Queue::assertPushed(SendReminderPush::class, fn (SendReminderPush $job) => $job->userIds === [$andi->id]
+            // Rings until half an hour after 08:00 WIB, like the window it is sent in
+            && $job->expiresAt === $this->monday('08:30')->getTimestamp());
     }
 
     public function test_words_are_filled_from_the_race_of_the_persons_role(): void
@@ -160,7 +162,7 @@ class PushReminderTest extends TestCase
             ->assertJsonPath('data.0.target', 'dashboard');
     }
 
-    public function test_the_push_goes_to_android_phones_only_with_each_persons_words(): void
+    public function test_the_push_goes_to_every_phone_with_a_token_with_each_persons_words_until_it_expires(): void
     {
         $key = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
         openssl_pkey_export($key, $pem);
@@ -177,13 +179,25 @@ class PushReminderTest extends TestCase
         DeviceToken::create(['user_id' => $budi->id, 'token' => 'budi-iphone', 'platform' => 'ios']);
         $r = $this->reminder();
 
-        (new SendReminderPush($r->id, [$andi->id, $budi->id]))->handle(app(FcmClient::class), app(Reminders::class), app(ReminderText::class));
+        $until = time() + 1200;
+
+        (new SendReminderPush($r->id, [$andi->id, $budi->id], $until))->handle(app(FcmClient::class), app(Reminders::class), app(ReminderText::class));
 
         Http::assertSent(fn (Request $req) => str_contains($req->url(), 'fcm.googleapis.com')
             && $req['message']['token'] === 'andi-android'
             && $req['message']['notification']['title'] === 'Selamat pagi, Andi'
-            && $req['message']['data'] === ['type' => 'reminder', 'target' => 'dashboard']);
-        Http::assertNotSent(fn (Request $req) => str_contains($req->url(), 'fcm.googleapis.com') && $req['message']['token'] === 'budi-iphone');
+            && $req['message']['data'] === ['type' => 'reminder', 'target' => 'dashboard']
+            && (int) rtrim($req['message']['android']['ttl'], 's') > 1100);
+        // An iPhone has a token only once Apple push is set up; then it gets the reminder like Android
+        Http::assertSent(fn (Request $req) => str_contains($req->url(), 'fcm.googleapis.com')
+            && $req['message']['token'] === 'budi-iphone'
+            && $req['message']['notification']['title'] === 'Selamat pagi, Budi'
+            && $req['message']['apns']['headers']['apns-expiration'] === (string) $until);
+
+        // Too late: a phone that was off doesn't ring for it, and nothing is sent at all
+        $sent = Http::recorded()->count();
+        (new SendReminderPush($r->id, [$andi->id], time() - 1))->handle(app(FcmClient::class), app(Reminders::class), app(ReminderText::class));
+        $this->assertSame($sent, Http::recorded()->count());
         @unlink($path);
     }
 

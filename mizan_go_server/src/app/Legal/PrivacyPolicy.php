@@ -61,7 +61,7 @@ class PrivacyPolicy
 <ul><li>Menjalankan fitur aplikasi: Dashboard, Race, RM Workstation, jadwal sholat, notifikasi, Help, dan Call Center.</li><li>Menjaga keamanan akun dan aplikasi.</li><li>Statistik internal untuk memperbaiki aplikasi dan konten.</li></ul>
 <h2>Siapa yang menerima data</h2>
 <div>Data tidak dijual. Data disimpan di server perusahaan dan hanya dilihat oleh petugas yang berwenang. Beberapa layanan pihak ketiga ikut membantu:</div>
-<ul><li>Firebase Cloud Messaging (Google) untuk mengirim notifikasi.</li><li>Google, jika Anda masuk dengan akun Google.</li><li>MyQuran (Kemenag) menerima nama kota untuk jadwal sholat, tanpa data pribadi Anda.</li></ul>
+<ul><li>Firebase Cloud Messaging (Google) dan Apple Push Notification service untuk mengirim notifikasi.</li><li>Google, jika Anda masuk dengan akun Google.</li><li>MyQuran (Kemenag) menerima nama kota untuk jadwal sholat, tanpa data pribadi Anda.</li></ul>
 <h2>Penyimpanan dan keamanan</h2>
 <div>Koneksi ke server dienkripsi. Data disimpan selama Anda masih memakai aplikasi atau selama diwajibkan aturan perusahaan, lalu dihapus atau dianonimkan.</div>
 <h2>Pilihan Anda</h2>
@@ -83,7 +83,7 @@ HTML;
 <ul><li>Running the app's features: Dashboards, Race, RM Workstation, prayer times, notifications, Help and the Call Center.</li><li>Keeping your account and the app secure.</li><li>Internal statistics to improve the app and its content.</li></ul>
 <h2>Who receives data</h2>
 <div>Your data is not sold. It is stored on the company's servers and seen only by authorized staff. A few third-party services help:</div>
-<ul><li>Firebase Cloud Messaging (Google) delivers notifications.</li><li>Google, if you sign in with a Google account.</li><li>MyQuran (Kemenag) receives a city name for prayer times, with none of your personal data.</li></ul>
+<ul><li>Firebase Cloud Messaging (Google) and the Apple Push Notification service deliver notifications.</li><li>Google, if you sign in with a Google account.</li><li>MyQuran (Kemenag) receives a city name for prayer times, with none of your personal data.</li></ul>
 <h2>Storage and security</h2>
 <div>Connections to the server are encrypted. Data is kept while you use the app or as long as company rules require, then deleted or anonymized.</div>
 <h2>Your choices</h2>

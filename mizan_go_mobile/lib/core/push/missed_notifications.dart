@@ -69,6 +69,13 @@ class MissedNotifications {
     await prefs.setBool(_pushKey, ready);
   }
 
+  /// True once the server can push to this phone: on an iPhone, after Apple
+  /// push (APNs) is set up for the app. Then nothing needs booking here.
+  static Future<bool> isPushReady() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_pushKey) ?? false;
+  }
+
   /// Forgets the cursor (on sign-out), so the next person starts fresh.
   static Future<void> reset() async {
     final prefs = await SharedPreferences.getInstance();

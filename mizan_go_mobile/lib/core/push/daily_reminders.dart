@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'local_notifications.dart';
+import 'missed_notifications.dart';
 
 /// One time a daily reminder rings, as the phone books it.
 @immutable
@@ -28,20 +29,29 @@ class BookedReminder {
 /// The admins' daily reminders ("Good morning, check the dashboard"), booked
 /// on the phone itself like the adzan.
 ///
-/// Only on iPhones: pushes need an Apple developer account, so the server
-/// can't reach them yet. Android phones get the same reminders as pushes,
-/// with the race numbers of that minute. Here the words are filled when the
-/// app last opened, and a week is booked each time.
+/// Only on iPhones that can't get pushes yet: Apple push (APNs) needs the
+/// company's Apple developer account. Android phones get the same reminders
+/// as pushes, with the race numbers of that minute. Here the words are filled
+/// when the app last opened, and a week is booked each time.
+///
+/// Once APNs is set up the iPhone gets a push token too, and the server sends
+/// it the reminders as pushes; what was booked here is then cancelled, so
+/// nothing rings twice.
 class DailyReminders {
   DailyReminders({
     required this.fetch,
     LocalNotifications? notifications,
     bool? enabled,
+    Future<bool> Function()? pushReady,
   }) : _notifications = notifications ?? LocalNotifications.instance,
-       _enabled = enabled ?? (!kIsWeb && Platform.isIOS);
+       _enabled = enabled ?? (!kIsWeb && Platform.isIOS),
+       _pushReady = pushReady ?? MissedNotifications.isPushReady;
 
   /// `GET /api/reminders`.
   final Future<Object?> Function() fetch;
+
+  /// Whether the server pushes to this phone; read from what PushService saved.
+  final Future<bool> Function() _pushReady;
   final LocalNotifications _notifications;
   final bool _enabled;
 
@@ -78,6 +88,10 @@ class DailyReminders {
   /// bookings when the server can't be reached.
   Future<void> sync() async {
     if (!_enabled) return;
+    if (await _pushReady()) {
+      if (await _notifications.init()) await clear();
+      return;
+    }
     final List<BookedReminder> booked;
     try {
       booked = parse(await fetch(), DateTime.now());
